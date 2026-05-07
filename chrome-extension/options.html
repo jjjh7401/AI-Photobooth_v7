@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Photobooth — Options</title>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #60a5fa;
+    }
+    p.muted { color: #94a3b8; font-size: 13px; margin-top: 0; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 24px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f1f5f9;
+      font-family: 'SF Mono', Menlo, monospace;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    input:focus { outline: none; border-color: #3b82f6; }
+    button {
+      margin-top: 24px;
+      padding: 12px 20px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover { background: #2563eb; }
+    button.secondary { background: #334155; margin-left: 8px; }
+    button.secondary:hover { background: #475569; }
+    .status {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .status.success { background: #14532d; color: #bbf7d0; display: block; }
+    .status.error { background: #7f1d1d; color: #fecaca; display: block; }
+    a { color: #60a5fa; }
+    .help {
+      margin-top: 32px;
+      padding: 16px;
+      background: #1e293b;
+      border-radius: 10px;
+      font-size: 13px;
+      border: 1px solid #334155;
+    }
+    .help h3 { margin-top: 0; font-size: 13px; color: #f1f5f9; }
+    .help ol { padding-left: 20px; color: #cbd5e1; }
+    .help li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>AI Photobooth — Options</h1>
+  <p class="muted">Gemini API 키를 입력하세요. 이 키는 프롬프트 생성 단계에만 사용되며, 브라우저 로컬 스토리지에만 저장됩니다.</p>
+
+  <label for="apiKey">Gemini API Key</label>
+  <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off" />
+
+  <div>
+    <button id="save">Save</button>
+    <button id="show" class="secondary" type="button">Show / Hide</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <div class="help">
+    <h3>API 키 발급 방법</h3>
+    <ol>
+      <li><a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio — API Keys</a> 페이지로 이동</li>
+      <li>"Create API key" 클릭 후 발급</li>
+      <li>발급된 키를 복사해 위 입력창에 붙여넣기 → Save</li>
+    </ol>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

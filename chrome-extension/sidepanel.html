@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Photobooth</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">AI PHOTOBOOTH</div>
+      <div class="mode-switch" id="modeSwitch">
+        <button class="mode-btn active" data-mode="BEAUTY">BEAUTY</button>
+        <button class="mode-btn" data-mode="COMPOSITION">COMPOSITION</button>
+      </div>
+    </header>
+
+    <!-- API key warning banner -->
+    <div id="apiKeyBanner" class="banner hidden">
+      Gemini API 키가 설정되지 않았습니다.
+      <a href="#" id="openOptions">Options 열기</a>
+    </div>
+
+    <!-- 1. Product photos -->
+    <section class="section">
+      <div class="section-title">1. 제품 사진</div>
+      <div class="upload-zone" id="productZone" data-zone="product">
+        <div class="upload-grid" id="productGrid">
+          <button class="upload-btn" id="productUploadBtn">
+            <span class="upload-icon">⬆</span>
+            <span>Click / Drop / Paste</span>
+          </button>
+        </div>
+        <input type="file" id="productInput" multiple accept="image/*" hidden />
+      </div>
+    </section>
+
+    <!-- 2. Reference -->
+    <section class="section">
+      <div class="section-title">2. 참고 이미지 (스타일 전용)</div>
+      <div class="upload-zone" id="refZone" data-zone="reference">
+        <div class="upload-grid" id="refGrid">
+          <button class="upload-btn" id="refUploadBtn">
+            <span class="upload-icon">🖼</span>
+            <span>Style Ref</span>
+          </button>
+        </div>
+        <input type="file" id="refInput" multiple accept="image/*" hidden />
+      </div>
+    </section>
+
+    <!-- 3. (BEAUTY) Image Ratio / (COMPOSITION) Background -->
+    <section class="section beauty-only">
+      <div class="section-title">3. 이미지 비율</div>
+      <select id="imageRatio" class="select">
+        <option value="16:9">16:9</option>
+        <option value="4:3">4:3</option>
+        <option value="1:1">1:1</option>
+        <option value="3:4">3:4</option>
+        <option value="9:16">9:16</option>
+      </select>
+    </section>
+
+    <section class="section composition-only hidden">
+      <div class="section-title">3. 배경</div>
+      <div class="bg-color-row">
+        <input type="color" id="bgColor" value="#f0f0f0" />
+        <span class="mono" id="bgColorLabel">#f0f0f0</span>
+      </div>
+      <div class="upload-zone" id="bgZone" data-zone="background">
+        <div class="upload-grid" id="bgGrid">
+          <button class="upload-btn" id="bgUploadBtn">
+            <span class="upload-icon">⬆</span>
+            <span>BG Image</span>
+          </button>
+        </div>
+        <input type="file" id="bgInput" multiple accept="image/*" hidden />
+      </div>
+    </section>
+
+    <!-- 4. (COMPOSITION only) Quantity -->
+    <section class="section composition-only hidden">
+      <div class="section-title">4. 수량</div>
+      <div class="qty-row">
+        <label class="qty-cell"><span>P1</span><input type="number" min="0" value="1" id="qty1" /></label>
+        <label class="qty-cell"><span>P2</span><input type="number" min="0" value="0" id="qty2" /></label>
+        <label class="qty-cell"><span>P3</span><input type="number" min="0" value="0" id="qty3" /></label>
+      </div>
+    </section>
+
+    <!-- Concept -->
+    <section class="section">
+      <div class="section-title" id="conceptTitle">4. 컨셉 (선택)</div>
+      <textarea id="concept" rows="3" placeholder="e.g., 'A cozy winter scene'..." class="textarea"></textarea>
+    </section>
+
+    <!-- Lighting (BEAUTY only) -->
+    <section class="section beauty-only">
+      <div class="section-title">5. 조명 스타일</div>
+      <select id="lightingStyle" class="select">
+        <option>선택안함</option>
+        <option>Soft Light (부드러운 조명)</option>
+        <option>Hard Light (하드 라이트)</option>
+        <option>High Key Lighting (하이키 조명)</option>
+        <option>Low Key Lighting (로우키 조명)</option>
+        <option>Rim Lighting (림 라이트)</option>
+        <option>Gradient Lighting (그라데이션 조명)</option>
+        <option>Reflective Lighting (반사 강조 조명)</option>
+      </select>
+    </section>
+
+    <!-- Generate prompt -->
+    <button id="generateBtn" class="btn-primary">GENERATE PROMPT</button>
+
+    <!-- Prompt output -->
+    <section class="section">
+      <div class="section-title-row">
+        <span class="section-title">생성된 프롬프트</span>
+        <button id="copyBtn" class="btn-mini">COPY</button>
+      </div>
+      <textarea id="promptOutput" rows="10" placeholder="Generated prompt will appear here. You can edit before sending." class="textarea mono small"></textarea>
+    </section>
+
+    <!-- Send actions -->
+    <section class="section send-actions">
+      <button id="sendGemini" class="btn-action">▶ Gemini</button>
+      <button id="sendFlow" class="btn-action flow">▶ Flow</button>
+      <button id="sendChatGPT" class="btn-action chatgpt">▶ ChatGPT</button>
+    </section>
+
+    <!-- Status / log -->
+    <section class="section">
+      <div class="section-title">진행 상태</div>
+      <div id="statusLog" class="status-log">대기 중...</div>
+    </section>
+
+    <footer class="footer">
+      <a href="#" id="openOptions2">⚙ Options</a>
+      <span class="muted">v0.1.0</span>
+    </footer>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
